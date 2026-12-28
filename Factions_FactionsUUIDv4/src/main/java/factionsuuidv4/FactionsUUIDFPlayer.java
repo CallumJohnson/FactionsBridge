@@ -142,7 +142,7 @@ public class FactionsUUIDFPlayer extends AbstractFPlayer<FPlayer> {
     @Nullable
     @Override
     public String getTitle() {
-        return fPlayer.titleLegacy();
+        return LegacyComponentSerializer.legacySection().serialize(fPlayer.title());
     }
 
     /**
@@ -166,4 +166,8 @@ public class FactionsUUIDFPlayer extends AbstractFPlayer<FPlayer> {
         return Role.getRole(fPlayer.role().name());
     }
 
+    @Override
+    public @NotNull String getProvider() {
+        return "FactionsUUIDv4";
+    }
 }

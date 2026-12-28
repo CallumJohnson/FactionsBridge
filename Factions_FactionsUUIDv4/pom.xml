@@ -29,7 +29,7 @@
         <dependency>
             <groupId>dev.kitteh</groupId>
             <artifactId>factions</artifactId>
-            <version>4.0.0-beta.6</version>
+            <version>4.7.3</version>
             <scope>provided</scope>
         </dependency>
 
@@ -41,6 +41,14 @@
         </dependency>
 
     </dependencies>
+
+    <repositories>
+        <repository>
+            <id>dependency-download-releases</id>
+            <name>Dependency Download</name>
+            <url>https://dependency.download/releases</url>
+        </repository>
+    </repositories>
 
     <build>
         <plugins>
