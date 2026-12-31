@@ -74,8 +74,12 @@ public class FactionsUUIDFaction extends AbstractFaction<Faction> {
     @Nullable
     @Override
     public FPlayer getLeader() {
-        dev.kitteh.factions.FPlayer admin = faction.admin();
-        return admin != null ? new FactionsUUIDFPlayer(admin) : null;
+        return faction.admin() instanceof dev.kitteh.factions.FPlayer fPlayer ? new FactionsUUIDFPlayer(fPlayer) : null;
+    }
+
+    @Override
+    public @Nullable String getLeaderName() {
+        return faction.admin() instanceof dev.kitteh.factions.FPlayer fPlayer ? fPlayer.name() : null;
     }
 
     /**
@@ -98,6 +102,16 @@ public class FactionsUUIDFaction extends AbstractFaction<Faction> {
     @Override
     public List<FPlayer> getMembers() {
         return faction.members().stream().map(FactionsUUIDFPlayer::new).collect(Collectors.toList());
+    }
+
+    @Override
+    public @NotNull List<FPlayer> getOnlineMembers() {
+        return faction.membersOnline(true).stream().map(FactionsUUIDFPlayer::new).collect(Collectors.toList());
+    }
+
+    @Override
+    public @NotNull List<FPlayer> getOfflineMembers() {
+        return faction.membersOnline(false).stream().map(FactionsUUIDFPlayer::new).collect(Collectors.toList());
     }
 
     /**
@@ -374,5 +388,10 @@ public class FactionsUUIDFaction extends AbstractFaction<Faction> {
     @Override
     public int getTNTBankMax() {
         return this.faction.tntBankMax();
+    }
+
+    @Override
+    public @NotNull String getProvider() {
+        return "FactionsUUIDv4";
     }
 }

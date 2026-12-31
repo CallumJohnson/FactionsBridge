@@ -56,6 +56,11 @@ public class FactionsUUIDClaim extends AbstractClaim<FLocation> {
         return claim.z();
     }
 
+    @Override
+    public @NotNull String getWorldName() {
+        return claim.worldName();
+    }
+
     /**
      * Method to obtain the Faction related to the Claim.
      * <p>
@@ -84,4 +89,8 @@ public class FactionsUUIDClaim extends AbstractClaim<FLocation> {
         return !claim.faction().isWilderness();
     }
 
+    @Override
+    public @NotNull String getProvider() {
+        return "FactionsUUIDv4";
+    }
 }

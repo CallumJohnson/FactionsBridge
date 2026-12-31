@@ -11,11 +11,13 @@ import dev.kitteh.factions.Factions;
 import factionsuuidv4.events.FactionsUUIDListener;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -35,6 +37,16 @@ public class FactionsUUIDAPI implements FactionsAPI {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public @Nullable Faction getFactionAt(@NotNull Chunk chunk) {
+        return new FactionsUUIDFaction(new FLocation(chunk).faction());
+    }
+
+    @Override
+    public @Nullable Faction getFactionAt(@NotNull Location location) {
+        return new FactionsUUIDFaction(new FLocation(location).faction());
+    }
+
     /**
      * Method to obtain a Claim by chunk.
      *
@@ -45,6 +57,11 @@ public class FactionsUUIDAPI implements FactionsAPI {
     @Override
     public Claim getClaim(@NotNull Chunk chunk) {
         return new FactionsUUIDClaim(new FLocation(chunk));
+    }
+
+    @Override
+    public @NotNull Claim getClaim(@NotNull Location location) {
+        return new FactionsUUIDClaim(new FLocation(location));
     }
 
     /**
@@ -73,6 +90,11 @@ public class FactionsUUIDAPI implements FactionsAPI {
         return fac == null ? null : new FactionsUUIDFaction(fac);
     }
 
+    @Override
+    public @Nullable Faction getFaction(@NotNull OfflinePlayer player) {
+        return new FactionsUUIDFaction(FPlayers.fPlayers().get(player).faction());
+    }
+
     /**
      * Method to obtain the FPlayer by a Player.
      * <p>
@@ -86,6 +108,11 @@ public class FactionsUUIDAPI implements FactionsAPI {
     @Override
     public FPlayer getFPlayer(@NotNull OfflinePlayer player) {
         return new FactionsUUIDFPlayer(FPlayers.fPlayers().get(player));
+    }
+
+    @Override
+    public @NotNull FPlayer getFPlayer(@NotNull UUID uuid) {
+        return new FactionsUUIDFPlayer(FPlayers.fPlayers().get(uuid));
     }
 
     /**
@@ -151,6 +178,11 @@ public class FactionsUUIDAPI implements FactionsAPI {
     }
 
     @Override
+    public boolean doesFactionExist(@NotNull String name) {
+        return Factions.factions().get(name) != null;
+    }
+
+    @Override
     public boolean supportsTNTBank() {
         return true;
     }
@@ -165,6 +197,11 @@ public class FactionsUUIDAPI implements FactionsAPI {
                 FactionsBridge.get().getDevelopmentPlugin()
         );
         return true;
+    }
+
+    @Override
+    public @NotNull String getProvider() {
+        return "FactionsUUIDv4";
     }
 
     private @Nullable dev.kitteh.factions.Faction getFactionInternalById(String id) {
